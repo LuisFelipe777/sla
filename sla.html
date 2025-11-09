@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Me perdoa 💌</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #fff;
+        color: #4a2c2a;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+      }
+
+      .background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .heart {
+        position: absolute;
+        color: #ffb6c1;
+        font-size: 20px;
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.6;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0.8);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1);
+          opacity: 0;
+        }
+      }
+
+      .card {
+        position: relative;
+        z-index: 2;
+        max-width: 340px;
+      }
+
+      h1 {
+        color: #d63384;
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+      }
+
+      p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
+      }
+
+      .signature {
+        margin-top: 8px;
+        font-style: italic;
+        color: #b3245a;
+        font-size: 0.9rem;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 20px;
+        background: #25d366;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #1da851;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background" id="hearts"></div>
+
+    <div class="card">
+      <h1>Me perdoa, meu amor 💌</h1>
+
+      <p>
+        Eu sei que errei, e que a minha insegurança acabou afastando a gente. Às
+        vezes eu fico tão preso nas minhas próprias dúvidas que acabo estragando
+        o que mais me faz bem: você.
+      </p>
+
+      <p>
+        Não era falta de amor, era medo. Medo de perder, medo de não ser o
+        suficiente… e no fim, acabei fazendo justamente o que eu mais temia: te
+        machucar.
+      </p>
+
+      <p>
+        Eu só quero que você saiba que eu te amo, e que tô tentando melhorar de
+        verdade. Eu não quero mais deixar o medo falar por mim — quero que seja
+        o amor.
+      </p>
+
+      <p class="signature">Com carinho,<br />Seu ❤️</p>
+
+      <a
+        href="https://wa.me/5511964312382?text=Eu+li+sua+mensagem..."
+        class="btn"
+        target="_blank"
+        >Me perdoa?</a
+      >
+    </div>
+
+    <script>
+      const heartsContainer = document.getElementById("hearts");
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+        heart.style.fontSize = 12 + Math.random() * 16 + "px";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 8000);
+      }
+
+      setInterval(createHeart, 500);
+    </script>
+  </body>
+</html>
